@@ -28,6 +28,30 @@ config.presets[0][1].docs.showLastUpdateTime = true;
 config.presets[0][1].docs.editUrl =
   'https://github.com/stackql-registry/stackql-provider-cloudflare/edit/stackql-provider/stackql_cloudflare/website/';
 
+// Answer engine optimisation: llms.txt / llms-full.txt and Markdown
+// companion files for the docs, via @stackql/docusaurus-plugin-aeo. The
+// shared config does not wire it yet; the registration follows
+// stackql-deploy-rs.
+config.plugins = [
+  ...(config.plugins || []),
+  [
+    '@stackql/docusaurus-plugin-aeo',
+    {
+      llmsTxt: {
+        header: 'The StackQL cloudflare provider: SQL access to the Cloudflare API - accounts and zones, DNS, CDN and cache, Zero Trust, Workers, R2, firewall and security, and the rest of the Cloudflare connectivity cloud.',
+        instanceSections: {
+          'docusaurus-plugin-content-docs@default': { title: 'Documentation', order: 1 },
+        },
+      },
+    },
+  ],
+  // The stackql-deploy template menu on resource pages, beside the Ask AI
+  // button at the right of the breadcrumb row (desktop only). It provides
+  // the breadcrumb row and renders the AEO plugin's Ask AI button in it, so
+  // it is listed after that plugin (the build fails otherwise).
+  '@stackql/docusaurus-plugin-stackql-deploy-template',
+];
+
 // Use the locally vendored registry-branded logos (STACKQL>> | REGISTRY)
 // instead of the shared config's hotlinked main-site wordmark -
 // self-contained assets, no cross-origin fetch. global.css swaps in the
